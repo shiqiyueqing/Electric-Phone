@@ -4132,6 +4132,7 @@ export const usePhoneStore = defineStore('wave-phone', () => {
       updatedAt: nowIso(),
     });
     upsertIdentity(state.value, identity, context.value);
+    persistRosterIdentity(identity);
     const thread = ensureThread(state.value, context.value, identity);
     thread.hidden = true;
     saveChat();
