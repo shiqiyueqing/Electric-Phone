@@ -50,7 +50,7 @@ export function describeRequestError(error: unknown, stage: RequestStage, secret
     category = '鉴权或权限';
     hint = '检查密钥、模型权限及代理访问限制。';
     retryable = false;
-  } else if (status === 429 || /quota|余额|配额|rate.limit/i.test(raw)) {
+  } else if (status === 429 || /quota|余额|配额|rate.limit|too\s+many\s+requests/i.test(raw)) {
     category = '限流或配额';
     hint = '检查余额和请求频率，稍后重试。';
     retryable = true;
