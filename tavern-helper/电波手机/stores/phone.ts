@@ -4127,6 +4127,7 @@ export const usePhoneStore = defineStore('wave-phone', () => {
       name: title,
       about: about.trim(),
       source: 'local_contact',
+      actorType: 'main',
       createdAt: nowIso(),
       updatedAt: nowIso(),
     });
