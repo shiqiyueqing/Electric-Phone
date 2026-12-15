@@ -58,7 +58,7 @@ export function describeRequestError(error: unknown, stage: RequestStage, secret
     category = '内容被拦截';
     hint = '检查服务端返回的拦截原因。';
     retryable = false;
-  } else if (status && status >= 500) {
+  } else if ((status && status >= 500) || /bad\s+gateway|service\s+unavailable|gateway\s+timeout/i.test(raw)) {
     category = '服务端故障';
     hint = 'API 或代理服务暂时异常，可稍后重试。';
     retryable = true;
