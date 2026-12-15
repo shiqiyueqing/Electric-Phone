@@ -50,7 +50,7 @@ export function describeRequestError(error: unknown, stage: RequestStage, secret
     category = '鉴权或权限';
     hint = '检查密钥、模型权限及代理访问限制。';
     retryable = false;
-  } else if (status === 429 || /quota|余额|配额|rate.limit|too\s+many\s+requests/i.test(raw)) {
+  } else if (status === 429 || /quota|余额|配额|rate.limit/i.test(raw)) {
     category = '限流或配额';
     hint = '检查余额和请求频率，稍后重试。';
     retryable = true;
@@ -58,7 +58,7 @@ export function describeRequestError(error: unknown, stage: RequestStage, secret
     category = '内容被拦截';
     hint = '检查服务端返回的拦截原因。';
     retryable = false;
-  } else if ((status && status >= 500) || /bad\s+gateway|service\s+unavailable|gateway\s+timeout/i.test(raw)) {
+  } else if (status && status >= 500) {
     category = '服务端故障';
     hint = 'API 或代理服务暂时异常，可稍后重试。';
     retryable = true;
