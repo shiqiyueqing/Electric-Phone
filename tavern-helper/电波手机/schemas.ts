@@ -275,7 +275,7 @@ export const ScriptSettingsSchema = z
     musicSearchRevision: z.number().prefault(0),
     weatherLocation: WeatherLocationSchema.nullable().prefault(null),
     version: z.literal(1).prefault(1),
-    theme: z.enum(['system', 'light', 'dark']).prefault('system'),
+    theme: z.enum(['system', 'light', 'dark', 'liquid-glass']).prefault('system'),
     launcherPosition: z.enum(['left', 'right']).prefault('right'),
     openOnLoad: z.boolean().prefault(false),
     sendMode: z.enum(['secondary_api', 'main_api', 'append']).prefault('secondary_api'),

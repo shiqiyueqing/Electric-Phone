@@ -76,6 +76,20 @@
           <i :class="item.icon" aria-hidden="true"></i><span>{{ item.label }}</span>
         </button>
       </div>
+      <div class="appearance-theme-options appearance-theme-extra" role="group" aria-label="扩展主题">
+        <button
+          v-for="item in extraThemeOptions"
+          :key="item.value"
+          type="button"
+          :aria-pressed="phone.settings.theme === item.value"
+          @click="
+            phone.settings.theme = item.value;
+            phone.saveSettings();
+          "
+        >
+          <i :class="item.icon" aria-hidden="true"></i><span>{{ item.label }}</span>
+        </button>
+      </div>
       <p>跟随系统自动切换日间与夜间；修改后立即生效。</p>
     </section>
     <section class="settings-card appearance-group">
@@ -262,6 +276,7 @@ const themeOptions = [
   { value: 'light', label: '日间', icon: 'fa-regular fa-sun' },
   { value: 'dark', label: '夜间', icon: 'fa-regular fa-moon' },
 ] as const;
+const extraThemeOptions = [{ value: 'liquid-glass', label: '液态玻璃', icon: 'fa-solid fa-droplet' }] as const;
 const appearance = computed(() => phone.settings.appearance);
 const showElectric = computed({
   get: () => !appearance.value.hideElectric,
