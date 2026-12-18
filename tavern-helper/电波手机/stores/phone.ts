@@ -1987,6 +1987,11 @@ export const usePhoneStore = defineStore('wave-phone', () => {
       for (const update of nextState.independentAppUpdates) {
         if (!nextState.identities[update.charKey]) continue;
         const snapshot = nextState.snapshots[update.charKey] || AppSnapshotSchema.parse({});
+        if (update.app === 'status') {
+          const latestFloorId = Math.max(0, ...snapshot.sourceMessageIds);
+          const updateFloorId = Number((update as { sourceMessageId?: number }).sourceMessageId ?? 0);
+          if (latestFloorId > 0 && updateFloorId < latestFloorId) continue;
+        }
         applyIndependentAppUpdate(snapshot, update.app, update.value, update.settings);
         nextState.snapshots[update.charKey] = snapshot;
       }
